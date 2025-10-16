@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Coca-Cola Market</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50">
+  <!-- Header -->
+  <header class="bg-red-600 text-white text-center py-4 shadow-md">
+    <h1 class="text-3xl font-bold">Coca-Cola Market</h1>
+    <p class="text-sm text-gray-200">Buy your favorite Coca-Cola products at great prices!</p>
+  </header>
+
+  <!-- Product List -->
+  <main class="max-w-6xl mx-auto p-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+    <!-- Coca-Cola 300ml -->
+    <div class="bg-white rounded-2xl shadow-md overflow-hidden hover:shadow-xl transition">
+      <img src="photo-1607929680208-0528b0039b43.jpg" alt="Coca-Cola 300ml" class="w-full h-48 object-cover">
+      <div class="p-4">
+        <h2 class="text-xl font-semibold text-gray-800">Coca-Cola 300ml</h2>
+        <p class="text-red-600 font-bold text-lg mb-2">₵6</p>
+        <input type="number" min="1" value="1" class="border rounded-lg p-2 w-20 mb-3" id="qty1">
+        <button onclick="goToCheckout('Coca-Cola 300ml', 6, 'qty1')" class="bg-red-600 text-white py-2 px-4 rounded-lg hover:bg-red-700">Buy Now</button>
+      </div>
+    </div>
+
+    <!-- Coca-Cola 500ml -->
+    <div class="bg-white rounded-2xl shadow-md overflow-hidden hover:shadow-xl transition">
+      <img src="photo-1562952546-12992a813a51.jpg" alt="Coca-Cola 500ml" class="w-full h-48 object-cover">
+      <div class="p-4">
+        <h2 class="text-xl font-semibold text-gray-800">Coca-Cola 500ml</h2>
+        <p class="text-red-600 font-bold text-lg mb-2">₵8</p>
+        <input type="number" min="1" value="1" class="border rounded-lg p-2 w-20 mb-3" id="qty2">
+        <button onclick="goToCheckout('Coca-Cola 500ml', 8, 'qty2')" class="bg-red-600 text-white py-2 px-4 rounded-lg hover:bg-red-700">Buy Now</button>
+      </div>
+    </div>
+
+    <!-- Coca-Cola 1L -->
+    <div class="bg-white rounded-2xl shadow-md overflow-hidden hover:shadow-xl transition">
+      <img src="coca-cola-glass-bottle2025.jpg" alt="Coca-Cola 1L" class="w-full h-48 object-cover">
+      <div class="p-4">
+        <h2 class="text-xl font-semibold text-gray-800">Coca-Cola 1L</h2>
+        <p class="text-red-600 font-bold text-lg mb-2">₵12</p>
+        <input type="number" min="1" value="1" class="border rounded-lg p-2 w-20 mb-3" id="qty3">
+        <button onclick="goToCheckout('Coca-Cola 1L', 12, 'qty3')" class="bg-red-600 text-white py-2 px-4 rounded-lg hover:bg-red-700">Buy Now</button>
+      </div>
+    </div>
+
+    <!-- Coca-Cola Crate -->
+    <div class="bg-white rounded-2xl shadow-md overflow-hidden hover:shadow-xl transition">
+      <img src="photo-1594971475674-6a97f8fe8c2b.jpg" alt="Coca-Cola Crate" class="w-full h-48 object-cover">
+      <div class="p-4">
+        <h2 class="text-xl font-semibold text-gray-800">Coca-Cola Crate</h2>
+        <p class="text-red-600 font-bold text-lg mb-2">₵60</p>
+        <input type="number" min="1" value="1" class="border rounded-lg p-2 w-20 mb-3" id="qty4">
+        <button onclick="goToCheckout('Coca-Cola Crate (24 bottles)', 60, 'qty4')" class="bg-red-600 text-white py-2 px-4 rounded-lg hover:bg-red-700">Buy Now</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- JavaScript -->
+  <script>
+    function goToCheckout(productName, price, qtyId) {
+      const quantity = parseInt(document.getElementById(qtyId).value) || 1;
+      const total = price * quantity;
+      // Redirect to checkout.html with data
+      window.location.href = `checkout.html?product=${encodeURIComponent(productName)}&price=${price}&qty=${quantity}&total=${total}`;
+    }
+  </script>
+</body>
+</html>

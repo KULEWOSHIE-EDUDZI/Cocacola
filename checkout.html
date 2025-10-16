@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Coca-Cola Checkout</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="min-h-screen bg-gradient-to-b from-red-700 to-red-500 flex items-center justify-center relative overflow-hidden">
+
+  <!-- Background Bubbles -->
+  <div class="absolute w-72 h-72 bg-white/10 rounded-full blur-3xl top-10 left-10 animate-pulse"></div>
+  <div class="absolute w-64 h-64 bg-white/10 rounded-full blur-3xl bottom-10 right-10 animate-pulse"></div>
+
+  <!-- Checkout Card -->
+  <div class="relative bg-white/95 backdrop-blur-md shadow-2xl rounded-3xl w-[90%] max-w-md p-8 z-10 text-center">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/c/ce/Coca-Cola_logo.svg" 
+         alt="Coca-Cola Logo" class="mx-auto w-32 mb-4 animate-bounce" />
+    
+    <h1 class="text-3xl font-bold text-red-600 mb-4">Checkout</h1>
+    <p class="text-gray-600 mb-6 italic">Refresh yourself with every sip</p>
+
+    <!-- Product Details -->
+    <div id="checkoutDetails" class="bg-red-50 rounded-xl p-5 text-left shadow-inner border border-red-200 mb-6">
+      <!-- Details inserted by JavaScript -->
+    </div>
+
+    <!-- Quantity Edit -->
+    <div class="flex items-center justify-between mb-6">
+      <label for="quantityInput" class="text-gray-700 font-semibold">Adjust Quantity:</label>
+      <input id="quantityInput" type="number" min="1" value="1" 
+             class="w-20 border border-red-300 rounded-lg p-2 text-center focus:ring-2 focus:ring-red-500 focus:outline-none">
+    </div>
+
+    <!-- Confirm Button -->
+    <button id="confirmBtn" 
+      class="w-full bg-red-600 text-white py-3 px-4 rounded-lg text-lg font-bold hover:bg-red-700 transition">
+      Confirm Purchase
+    </button>
+
+    <a href="Cocacola.html" class="block text-sm text-gray-600 mt-4 hover:underline">← Back to Market</a>
+  </div>
+
+  <!-- Footer -->
+  <footer class="absolute bottom-4 text-white text-sm font-light">
+    © 2025 Coca-Cola Market • Designed by John Sackey
+  </footer>
+
+  <script>
+    // Parse query parameters
+    const urlParams = new URLSearchParams(window.location.search);
+    const product = urlParams.get('product');
+    const price = parseFloat(urlParams.get('price'));
+    const qty = parseInt(urlParams.get('qty')) || 1;
+    const total = price * qty;
+
+    // Update checkout card with product details
+    const detailsDiv = document.getElementById('checkoutDetails');
+    detailsDiv.innerHTML = `
+      <p class="text-lg"><strong>Product:</strong> <span class="text-gray-800">${product}</span></p>
+      <p class="text-lg"><strong>Price per unit:</strong> <span class="text-gray-800">₵${price}</span></p>
+      <p class="text-lg"><strong>Quantity:</strong> <span id="qtyDisplay" class="text-gray-800">${qty}</span></p>
+      <p class="text-xl font-bold mt-3"><strong>Total:</strong> <span id="totalDisplay" class="text-red-600">₵${total}</span></p>
+    `;
+
+    // Sync quantity input with displayed values
+    const qtyInput = document.getElementById('quantityInput');
+    const qtyDisplay = document.getElementById('qtyDisplay');
+    const totalDisplay = document.getElementById('totalDisplay');
+    qtyInput.value = qty;
+
+    qtyInput.addEventListener('input', () => {
+      const newQty = parseInt(qtyInput.value) || 1;
+      const newTotal = newQty * price;
+      qtyDisplay.textContent = newQty;
+      totalDisplay.textContent = `₵${newTotal}`;
+    });
+
+    // Confirm button
+    document.getElementById('confirmBtn').addEventListener('click', () => {
+      alert(` Thank you for buying ${qtyInput.value} of ${product}! Total: ₵${(qtyInput.value * price).toFixed(2)}`);
+      window.location.href = "index.html";
+    });
+  </script>
+
+</body>
+</html>
